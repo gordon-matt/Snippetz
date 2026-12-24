@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
 		<TargetFramework>net10.0</TargetFramework>
@@ -7,8 +7,9 @@
 	</PropertyGroup>
 
 	<ItemGroup>
+		<PackageReference Include="Heroicsoft.NetForge.Data.MySql" />
 		<PackageReference Include="LogVue.Data.MySql" />
-		<PackageReference Include="MySql.EntityFrameworkCore" />
+		<PackageReference Include="Microting.EntityFrameworkCore.MySql" />
 		<PackageReference Include="Microsoft.EntityFrameworkCore.Design">
 			<PrivateAssets>all</PrivateAssets>
 			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
@@ -18,5 +19,4 @@
 	<ItemGroup>
 		<ProjectReference Include="..\Snippetz.Data\Snippetz.Data.csproj" />
 	</ItemGroup>
-
 </Project>

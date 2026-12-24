@@ -12,6 +12,7 @@ public static class ServiceCollectionExtensions
         public IServiceCollection AddSnippetzMySql(IConfiguration configuration)
         {
             string? connectionString = configuration.GetConnectionString("DefaultConnection");
+            MySqlServerVersions.ApplyConfigured(configuration[MySqlServerVersions.ConfigurationKey]);
 
             services.AddDbContext<ApplicationDbContext>(options =>
             {
@@ -21,7 +22,7 @@ public static class ServiceCollectionExtensions
                 }
                 else
                 {
-                    options.UseMySQL(connectionString, mySql =>
+                    options.UseMySql(connectionString, MySqlServerVersions.Resolve(configuration[MySqlServerVersions.ConfigurationKey]), mySql =>
                         mySql.MigrationsAssembly(typeof(ApplicationDbContext).Assembly.GetName().Name));
                 }
             });

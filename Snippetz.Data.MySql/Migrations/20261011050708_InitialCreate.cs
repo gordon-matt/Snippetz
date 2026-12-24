@@ -1,5 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore.Migrations;
-using MySql.EntityFrameworkCore.Metadata;
+using Microsoft.EntityFrameworkCore.Metadata;
 
 #nullable disable
 
@@ -15,7 +15,7 @@ public partial class InitialCreate : Migration
             name: "app");
 
         migrationBuilder.AlterDatabase()
-            .Annotation("MySQL:Charset", "utf8mb4");
+            .Annotation("MySql:CharSet", "utf8mb4");
 
         migrationBuilder.CreateTable(
             name: "Roles",
@@ -29,7 +29,7 @@ public partial class InitialCreate : Migration
                 ConcurrencyStamp = table.Column<string>(type: "longtext", nullable: true)
             },
             constraints: table => table.PrimaryKey("PK_Roles", x => x.Id))
-            .Annotation("MySQL:Charset", "utf8mb4");
+            .Annotation("MySql:CharSet", "utf8mb4");
 
         migrationBuilder.CreateTable(
             name: "Snippets",
@@ -37,7 +37,7 @@ public partial class InitialCreate : Migration
             columns: table => new
             {
                 Id = table.Column<int>(type: "int", nullable: false)
-                    .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
+                    .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
                 Title = table.Column<string>(type: "varchar(256)", maxLength: 256, nullable: false),
                 Description = table.Column<string>(type: "longtext", nullable: false),
                 Language = table.Column<string>(type: "varchar(64)", unicode: false, maxLength: 64, nullable: false),
@@ -49,7 +49,7 @@ public partial class InitialCreate : Migration
                 UpdatedAt = table.Column<DateTime>(type: "datetime(6)", nullable: false)
             },
             constraints: table => table.PrimaryKey("PK_Snippets", x => x.Id))
-            .Annotation("MySQL:Charset", "utf8mb4");
+            .Annotation("MySql:CharSet", "utf8mb4");
 
         migrationBuilder.CreateTable(
             name: "Tags",
@@ -57,12 +57,12 @@ public partial class InitialCreate : Migration
             columns: table => new
             {
                 Id = table.Column<int>(type: "int", nullable: false)
-                    .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
+                    .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
                 Name = table.Column<string>(type: "varchar(64)", unicode: false, maxLength: 64, nullable: false),
                 OwnerUserId = table.Column<string>(type: "varchar(450)", unicode: false, maxLength: 450, nullable: false)
             },
             constraints: table => table.PrimaryKey("PK_Tags", x => x.Id))
-            .Annotation("MySQL:Charset", "utf8mb4");
+            .Annotation("MySql:CharSet", "utf8mb4");
 
         migrationBuilder.CreateTable(
             name: "Users",
@@ -89,7 +89,7 @@ public partial class InitialCreate : Migration
                 AccessFailedCount = table.Column<int>(type: "int", nullable: false)
             },
             constraints: table => table.PrimaryKey("PK_Users", x => x.Id))
-            .Annotation("MySQL:Charset", "utf8mb4");
+            .Annotation("MySql:CharSet", "utf8mb4");
 
         migrationBuilder.CreateTable(
             name: "RoleClaims",
@@ -97,7 +97,7 @@ public partial class InitialCreate : Migration
             columns: table => new
             {
                 Id = table.Column<int>(type: "int", nullable: false)
-                    .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
+                    .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
                 RoleId = table.Column<string>(type: "varchar(255)", nullable: false),
                 ClaimType = table.Column<string>(type: "longtext", nullable: true),
                 ClaimValue = table.Column<string>(type: "longtext", nullable: true)
@@ -113,7 +113,7 @@ public partial class InitialCreate : Migration
                     principalColumn: "Id",
                     onDelete: ReferentialAction.Cascade);
             })
-            .Annotation("MySQL:Charset", "utf8mb4");
+            .Annotation("MySql:CharSet", "utf8mb4");
 
         migrationBuilder.CreateTable(
             name: "SnippetTags",
@@ -121,7 +121,7 @@ public partial class InitialCreate : Migration
             columns: table => new
             {
                 Id = table.Column<int>(type: "int", nullable: false)
-                    .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
+                    .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
                 SnippetId = table.Column<int>(type: "int", nullable: false),
                 TagId = table.Column<int>(type: "int", nullable: false)
             },
@@ -143,7 +143,7 @@ public partial class InitialCreate : Migration
                     principalColumn: "Id",
                     onDelete: ReferentialAction.Restrict);
             })
-            .Annotation("MySQL:Charset", "utf8mb4");
+            .Annotation("MySql:CharSet", "utf8mb4");
 
         migrationBuilder.CreateTable(
             name: "UserClaims",
@@ -151,7 +151,7 @@ public partial class InitialCreate : Migration
             columns: table => new
             {
                 Id = table.Column<int>(type: "int", nullable: false)
-                    .Annotation("MySQL:ValueGenerationStrategy", MySQLValueGenerationStrategy.IdentityColumn),
+                    .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
                 UserId = table.Column<string>(type: "varchar(255)", nullable: false),
                 ClaimType = table.Column<string>(type: "longtext", nullable: true),
                 ClaimValue = table.Column<string>(type: "longtext", nullable: true)
@@ -167,7 +167,7 @@ public partial class InitialCreate : Migration
                     principalColumn: "Id",
                     onDelete: ReferentialAction.Cascade);
             })
-            .Annotation("MySQL:Charset", "utf8mb4");
+            .Annotation("MySql:CharSet", "utf8mb4");
 
         migrationBuilder.CreateTable(
             name: "UserLogins",
@@ -190,7 +190,7 @@ public partial class InitialCreate : Migration
                     principalColumn: "Id",
                     onDelete: ReferentialAction.Cascade);
             })
-            .Annotation("MySQL:Charset", "utf8mb4");
+            .Annotation("MySql:CharSet", "utf8mb4");
 
         migrationBuilder.CreateTable(
             name: "UserRoles",
@@ -218,7 +218,7 @@ public partial class InitialCreate : Migration
                     principalColumn: "Id",
                     onDelete: ReferentialAction.Cascade);
             })
-            .Annotation("MySQL:Charset", "utf8mb4");
+            .Annotation("MySql:CharSet", "utf8mb4");
 
         migrationBuilder.CreateTable(
             name: "UserTokens",
@@ -241,7 +241,7 @@ public partial class InitialCreate : Migration
                     principalColumn: "Id",
                     onDelete: ReferentialAction.Cascade);
             })
-            .Annotation("MySQL:Charset", "utf8mb4");
+            .Annotation("MySql:CharSet", "utf8mb4");
 
         migrationBuilder.CreateIndex(
             name: "IX_RoleClaims_RoleId",
